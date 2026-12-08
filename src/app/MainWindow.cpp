@@ -352,14 +352,14 @@ void MainWindow::DrawSlider(const RECT& tr, float t, bool hot) {
     if (fx > line.left + 2)
         FillRound({ tr.left, line.top, fx, line.bottom }, Dpf(2), hot ? pal::AccentH : pal::Accent);
     const float r = hot ? Dpf(7.5f) : Dpf(6.5f);
-    rt_->FillEllipse({ { float(fx), cy }, r, r }, Brush(pal::Text));
+    rt_->FillEllipse({ { float(fx), cy }, r, r }, Brush(pal::Text).Get());
 }
 
 void MainWindow::DrawSwitch(const RECT& sw, bool on, bool hot) {
     FillRound(sw, Dpf(10), on ? pal::Accent : (hot ? 0x46474F : pal::Track));
     const float cy = (sw.top + sw.bottom) / 2.f;
     const float cx = on ? sw.right - Dpf(10) : sw.left + Dpf(10);
-    rt_->FillEllipse({ { cx, cy }, Dpf(6.5f), Dpf(6.5f) }, Brush(pal::Text));
+    rt_->FillEllipse({ { cx, cy }, Dpf(6.5f), Dpf(6.5f) }, Brush(pal::Text).Get());
 }
 
 void MainWindow::HoverGlyphButton(const RECT& r, const wchar_t* glyph, bool hot) {
