@@ -559,7 +559,7 @@ void MainWindow::PaintMain() {
         const RECT r{ mx, y, mx + mw, y + h };
         FillRound(r, Dpf(lay::PanelRad), pal::Panel);
         rt_->DrawRoundedRectangle({ RF(r), Dpf(lay::PanelRad), Dpf(lay::PanelRad) },
-                                  Brush(pal::Border), 1.f);
+                                  Brush(pal::Border).Get(), 1.f);
         Txt({ mx + Dp(lay::PanelPad), y + Dp(12), mx + mw - Dp(lay::PanelPad), y + Dp(30) },
             title, fSection_, pal::Text);
     };
