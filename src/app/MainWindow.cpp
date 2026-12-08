@@ -516,7 +516,7 @@ void MainWindow::PaintSidebar() {
     // hotkeys legend
     const int by = crc.bottom - Dp(150);
     rt_->DrawLine({ float(Dp(20)), float(by - Dp(12)) },
-                  { float(W - Dp(20)), float(by - Dp(12)) }, Brush(pal::Border), 1.f);
+                  { float(W - Dp(20)), float(by - Dp(12)) }, Brush(pal::Border).Get(), 1.f);
     static const wchar_t* keys[] = {
         L"Ctrl+Alt+S   Start / Stop",
         L"Ctrl+Alt+G   Cycle frame gen",
