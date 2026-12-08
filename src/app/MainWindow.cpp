@@ -339,8 +339,8 @@ void MainWindow::FillRound(const RECT& r, float rad, unsigned rgb, float a) {
     rt_->FillRoundedRectangle({ RF(r), rad, rad }, Brush(rgb, a).Get());
 }
 
-void MainWindow::Txt(const RECT& r, const wchar_t* s, IDWriteTextFormat* f, unsigned rgb, float a) {
-    rt_->DrawTextW(s, UINT32(wcslen(s)), f, RF(r), Brush(rgb, a).Get());
+void MainWindow::Txt(const RECT& r, const wchar_t* s, const CPtr<IDWriteTextFormat>& f, unsigned rgb, float a) {
+    rt_->DrawTextW(s, UINT32(wcslen(s)), f.Get(), RF(r), Brush(rgb, a).Get());
 }
 
 void MainWindow::DrawSlider(const RECT& tr, float t, bool hot) {
@@ -488,7 +488,7 @@ void MainWindow::PaintSidebar() {
     GetClientRect(hwnd_, &crc);
     const int W = Dp(kSidebarW);
     FillRound({ 0, 0, W, crc.bottom }, 0, pal::Sidebar);
-    rt_->DrawLine({ float(W) + .5f, 0 }, { float(W) + .5f, float(crc.bottom) }, Brush(pal::Border), 1.f);
+    rt_->DrawLine({ float(W) + .5f, 0 }, { float(W) + .5f, float(crc.bottom) }, Brush(pal::Border).Get(), 1.f);
 
     // logo block
     const RECT logo{ Dp(24), Dp(20), Dp(24) + Dp(28), Dp(20) + Dp(28) };
